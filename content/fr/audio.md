@@ -11,9 +11,9 @@ description: "Des suttas lus en anglais d'après la traduction de Bhikkhu Sujato
 
 Le texte est la traduction anglaise de Bhikkhu Sujato, publiée par SuttaCentral. La voix est synthétique, et le texte suit la voix pendant la lecture.
 
-## Comment cela s'enrichit
+## Ce qui est lu
 
-Environ 1 000 suttas sont déjà lus, et d'autres s'ajoutent chaque semaine.
+Tous les suttas de la collection sont lus en anglais : 4 168 suttas, du Dīgha Nikāya au Khuddaka Nikāya.
 
 ## D'où vient le texte
 

@@ -11,9 +11,9 @@ Hear the suttas read aloud, in English, and follow the text as the voice reads i
 
 The text is Bhikkhu Sujato's English translation, published by SuttaCentral. The voice is synthetic, and the text follows the voice as it reads.
 
-## How it grows
+## What is narrated
 
-About 1,000 suttas are narrated today, and more are added every week.
+Every sutta of the collection is narrated in English: 4,168 suttas, from the Dīgha Nikāya to the Khuddaka Nikāya.
 
 ## Where the text comes from
 
