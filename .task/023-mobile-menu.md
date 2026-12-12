@@ -1,6 +1,6 @@
 # 023 The header's menu fits a phone
 
-status: ready to merge on 2026-12-12 (the user's "aller": merge and deliver when the checks pass), rank: 3, difficulty 1, impact 2
+status: merged on main, 2026-12-12 (one squash, 8e71a01); pushed, in prod since v0.2.10 (2026-12-12), rank: 3, difficulty 1, impact 2
 level: light
 request: the user, 2026-12-12: "lance une lane pour fix le tel !"
 repository: www
@@ -40,3 +40,5 @@ test/dist/phone.test.ts, "the bar fits a phone (023)": 3 tests over the built CS
 | Test | red then green | phone.test.ts 3 failed before, 14 passed after |
 | Fix | done | showcase.css, 3 lines; 0 px over everywhere after; desktop screenshots identical |
 | Verify | green | prettier exit 0; eslint exit 0; astro check exit 0 (134 files, 0 errors); build exit 0 (62 pages); vitest coverage exit 0 (461 tests); dist vitest exit 0 (2007 tests). Node as installed locally; npm audit and test:live not run |
+
+| Merge, delivery | done | 2026-12-12: squash `8e71a01`, tag `v0.2.10` (image `h-e7e8524934e05904`), in prod by lsh-tech; the served CSS carries `var(--bar-gap,1.5rem)`; live suite green |
