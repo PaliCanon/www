@@ -1,6 +1,6 @@
 # 028 The blog is in the menu
 
-status: ready to merge on 2026-12-12 (the user: "je vois pas le blog non plus."), rank: 2, difficulty 1, impact 3
+status: merged on main and in prod since v0.2.13 (2026-12-12, lsh-tech 4fb6fda), rank: 2, difficulty 1, impact 3
 level: light
 request: the user, 2026-12-12: "je vois pas le blog non plus."
 repository: www

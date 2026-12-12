@@ -1,6 +1,6 @@
 # 027 The image hash counts the site's Markdown content
 
-status: ready to merge on 2026-12-12 (needed to deliver 026, which the user asked for), rank: 2, difficulty 1, impact 3
+status: merged on main and in prod since v0.2.13 (2026-12-12, lsh-tech 4fb6fda), rank: 2, difficulty 1, impact 3
 level: light
 request: the user, 2026-12-12: "ok pour le texte, traduis le vi aussi et go" (026's delivery)
 repository: www

@@ -1,6 +1,6 @@
 # 026 The audio copy says every sutta is narrated
 
-status: ready to merge on 2026-12-12 (the user approved the text in chat and said "go"), rank: 2, difficulty 1, impact 2
+status: merged on main and in prod since v0.2.13 (2026-12-12, lsh-tech 4fb6fda), rank: 2, difficulty 1, impact 2
 level: light
 request: the user, 2026-12-12: "How it grows / About 1,000 suttas are narrated today, and more are added every week. / l'anglais est fini on devrait pas retoucher ça ?", then "ok pour le texte, traduis le vi aussi et go"
 repository: www
