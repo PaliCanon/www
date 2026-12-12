@@ -24,4 +24,4 @@ PaliCanon est gratuit, sans publicité et sans pistage. S'il vous aide, vous pou
 
 Le Dhamma a toujours été offert librement ; ceci permet de continuer à l’offrir.
 
-- Signaler une erreur : écrire à riviere.thibault@icloud.com.
+- Signaler une erreur : écrire à info@palicanon.app.

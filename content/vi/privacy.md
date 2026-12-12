@@ -7,7 +7,7 @@ description: "Thông báo về quyền riêng tư của PaliCanon theo GDPR: d�
 
 Bản tiếng Việt này chỉ nhằm giúp bạn dễ đọc; nếu có khác biệt, bản tiếng Anh được ưu tiên áp dụng.
 
-Đây là thông báo về quyền riêng tư theo yêu cầu của Quy định chung về bảo vệ dữ liệu của Liên minh châu Âu (GDPR). Bên kiểm soát dữ liệu là Thibault Rivière, liên hệ riviere.thibault@icloud.com. PaliCanon không có tài khoản người dùng, không dùng quảng cáo hay công cụ theo dõi của bên thứ ba, và chỉ đặt các cookie tùy chọn được liệt kê ở mục 3.
+Đây là thông báo về quyền riêng tư theo yêu cầu của Quy định chung về bảo vệ dữ liệu của Liên minh châu Âu (GDPR). Bên kiểm soát dữ liệu là Thibault Rivière, liên hệ info@palicanon.app. PaliCanon không có tài khoản người dùng, không dùng quảng cáo hay công cụ theo dõi của bên thứ ba, và chỉ đặt các cookie tùy chọn được liệt kê ở mục 3.
 
 ## 1. Dữ liệu nào được xử lý, vì sao, và trên cơ sở nào
 
@@ -39,6 +39,6 @@ Bộ nhớ của trình duyệt (localStorage), không bao giờ rời khỏi tr
 
 ## 4. Quyền của bạn
 
-Bạn có các quyền truy cập, chỉnh sửa, xóa, hạn chế xử lý, di chuyển dữ liệu và phản đối theo GDPR, cùng quyền khiếu nại với cơ quan giám sát (tại Pháp là CNIL). Hãy viết thư đến riviere.thibault@icloud.com. Lưu ý rằng các truy vấn tìm kiếm được lưu mà không có mã định danh nào: Dịch vụ không thể tìm ra “các truy vấn của bạn”, và vì vậy không thể trả lại hay xóa riêng từng truy vấn — đó cũng chính là điều giữ cho chúng ẩn danh.
+Bạn có các quyền truy cập, chỉnh sửa, xóa, hạn chế xử lý, di chuyển dữ liệu và phản đối theo GDPR, cùng quyền khiếu nại với cơ quan giám sát (tại Pháp là CNIL). Hãy viết thư đến info@palicanon.app. Lưu ý rằng các truy vấn tìm kiếm được lưu mà không có mã định danh nào: Dịch vụ không thể tìm ra “các truy vấn của bạn”, và vì vậy không thể trả lại hay xóa riêng từng truy vấn — đó cũng chính là điều giữ cho chúng ẩn danh.
 
 *Cập nhật lần cuối: 2026-11-14.*

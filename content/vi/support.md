@@ -24,4 +24,4 @@ PaliCanon miễn phí, không quảng cáo và không theo dõi. Nếu dự án 
 
 Pháp (Dhamma) vốn luôn được trao tặng tự do; điều này giúp sự cúng dường ấy tiếp tục.
 
-- Báo lỗi: viết thư đến riviere.thibault@icloud.com.
+- Báo lỗi: viết thư đến info@palicanon.app.

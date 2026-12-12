@@ -24,4 +24,4 @@ PaliCanon is free, without ads and without tracking. If it helps you, you can he
 
 The Dhamma has always been offered freely; this keeps the offering going.
 
-- Report a mistake: write to riviere.thibault@icloud.com.
+- Report a mistake: write to info@palicanon.app.

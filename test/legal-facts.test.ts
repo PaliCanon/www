@@ -14,7 +14,7 @@ describe('the legal pages agree with each other and with the facts', () => {
   it.each(LANGS)('privacy and legal both name the publisher and his contact (%s)', (lang) => {
     for (const name of ['legal', 'privacy']) {
       expect(page(lang, name)).toContain('Thibault Rivière');
-      expect(page(lang, name)).toContain('riviere.thibault@icloud.com');
+      expect(page(lang, name)).toContain('info@palicanon.app');
     }
   });
 

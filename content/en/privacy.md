@@ -5,7 +5,7 @@ description: "PaliCanon's GDPR privacy notice: what data is processed, why, and 
 
 # Privacy
 
-This is the privacy notice required by the General Data Protection Regulation (GDPR). The data controller is Thibault Rivière, contact riviere.thibault@icloud.com. PaliCanon has no accounts, uses no advertising and no third-party tracking, and sets only the preference cookies listed in section 3.
+This is the privacy notice required by the General Data Protection Regulation (GDPR). The data controller is Thibault Rivière, contact info@palicanon.app. PaliCanon has no accounts, uses no advertising and no third-party tracking, and sets only the preference cookies listed in section 3.
 
 ## 1. What is processed, why, and on what basis
 
@@ -37,6 +37,6 @@ Browser storage (localStorage), which never leaves your browser: `pc_learn` (you
 
 ## 4. Your rights
 
-You have the rights of access, rectification, erasure, restriction, portability and objection provided by the GDPR, and the right to lodge a complaint with a supervisory authority (in France, the CNIL). Write to riviere.thibault@icloud.com. Note that search queries are kept without any identifier: the Service cannot find “your” queries, and therefore cannot return or delete them individually — which is also what keeps them anonymous.
+You have the rights of access, rectification, erasure, restriction, portability and objection provided by the GDPR, and the right to lodge a complaint with a supervisory authority (in France, the CNIL). Write to info@palicanon.app. Note that search queries are kept without any identifier: the Service cannot find “your” queries, and therefore cannot return or delete them individually — which is also what keeps them anonymous.
 
 *Last updated 2026-11-14.*

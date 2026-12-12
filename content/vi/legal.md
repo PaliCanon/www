@@ -7,7 +7,7 @@ description: "Ai xuất bản palicanon.app và cách nó được lưu trữ. L
 
 ## Đơn vị xuất bản
 
-palicanon.app do Thibault Rivière xuất bản, cho dự án PaliCanon, một dự án miễn phí và phi thương mại. Liên hệ: riviere.thibault@icloud.com.
+palicanon.app do Thibault Rivière xuất bản, cho dự án PaliCanon, một dự án miễn phí và phi thương mại. Liên hệ: info@palicanon.app.
 
 ## Lưu trữ
 

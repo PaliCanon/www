@@ -7,7 +7,7 @@ description: "Who publishes palicanon.app and how it is hosted. Learn optionally
 
 ## Publisher
 
-palicanon.app is published by Thibault Rivière, for the PaliCanon project, a free and non-commercial project. Contact: riviere.thibault@icloud.com.
+palicanon.app is published by Thibault Rivière, for the PaliCanon project, a free and non-commercial project. Contact: info@palicanon.app.
 
 ## Hosting
 

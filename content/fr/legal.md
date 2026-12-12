@@ -7,7 +7,7 @@ description: "Qui publie palicanon.app et comment il est hébergé. Learn synchr
 
 ## Éditeur
 
-palicanon.app est publié par Thibault Rivière, pour le projet PaliCanon, un projet gratuit et non commercial. Contact : riviere.thibault@icloud.com.
+palicanon.app est publié par Thibault Rivière, pour le projet PaliCanon, un projet gratuit et non commercial. Contact : info@palicanon.app.
 
 ## Hébergement
 

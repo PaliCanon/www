@@ -7,7 +7,7 @@ description: "La politique de confidentialité RGPD de PaliCanon : quelles donn�
 
 Cette traduction est fournie pour votre confort ; en cas de divergence, la version anglaise prévaut.
 
-Voici l’information requise par le Règlement général sur la protection des données (RGPD). Le responsable du traitement est Thibault Rivière, contact riviere.thibault@icloud.com. PaliCanon n’a pas de comptes, n’utilise ni publicité ni pistage par des tiers, et ne dépose que les cookies de préférence listés à la section 3.
+Voici l’information requise par le Règlement général sur la protection des données (RGPD). Le responsable du traitement est Thibault Rivière, contact info@palicanon.app. PaliCanon n’a pas de comptes, n’utilise ni publicité ni pistage par des tiers, et ne dépose que les cookies de préférence listés à la section 3.
 
 ## 1. Ce qui est traité, pourquoi, et sur quelle base
 
@@ -39,6 +39,6 @@ Stockage du navigateur (localStorage), qui ne quitte jamais votre navigateur : `
 
 ## 4. Vos droits
 
-Vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition prévus par le RGPD, ainsi que du droit d’introduire une réclamation auprès d’une autorité de contrôle (en France, la CNIL). Écrivez à riviere.thibault@icloud.com. Notez que les requêtes de recherche sont conservées sans aucun identifiant : le Service ne peut pas retrouver « vos » requêtes, et ne peut donc ni vous les communiquer ni les supprimer individuellement — c’est d’ailleurs ce qui les garde anonymes.
+Vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition prévus par le RGPD, ainsi que du droit d’introduire une réclamation auprès d’une autorité de contrôle (en France, la CNIL). Écrivez à info@palicanon.app. Notez que les requêtes de recherche sont conservées sans aucun identifiant : le Service ne peut pas retrouver « vos » requêtes, et ne peut donc ni vous les communiquer ni les supprimer individuellement — c’est d’ailleurs ce qui les garde anonymes.
 
 *Dernière mise à jour : 2026-11-14.*
