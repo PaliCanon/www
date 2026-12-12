@@ -1,6 +1,6 @@
 # 021 A weekly check of the live sites' SEO
 
-status: built, verified and reviewed 2026-12-12 (design validated the same day); to merge
+status: merged on main, 2026-12-12 (one squash, de09d06); not pushed
 rank: 5 (difficulty 3: one test suite over HTTP, its pure readers, one scheduled workflow; impact 5: the pass's results are pinned in each repository's tests, but nothing reads what is deployed, so a regression of a canonical, a robots rule or a sitemap in production is seen by nobody)
 level: standard
 request: the user, 2026-12-11: "Jaimerai faire une passe SEO sur mes sites" (the plan's step 8: monitoring), then "aller ! finin le SEO"
@@ -94,7 +94,7 @@ once by the orchestrator, its failures listed against what is known not to be de
 
 ## Workflow contract
 
-Current step: merge
+Current step: none (merged, retro done)
 Input: this file's Summary, Expected output and Design; `.task/021-seo-live.dot`
 Artifact: one squash commit on local `main`; then the retro
 Target thread: process, then retro
@@ -290,6 +290,8 @@ table, which `test/live-suite.test.ts` refuses. Nothing changed after the review
 
 | Step | Result | Output |
 | --- | --- | --- |
+| Retro | 2026-12-12. Eight points to the voice with their cost; sage answered the four parts. Lessons noted in Sippa; the proposals are in `## Retro` | Studio `retro` thread, seq 34 and 35 |
+| Merged | 2026-12-12, under the user's "aller ! finin le SEO" (2026-12-11) as the orchestrator read it and told them (a local merge once checks and review are green; no push, no production without their word). One squash on main, de09d06, its tree equal to the branch's (b73de6a). Not pushed | this commit's parent |
 | Review | 2026-12-12. One round: sage busy twice, gemini on role-review: nothing to change, one low finding refused by a read of the code | `## Review`, Studio `review` seq 26 to 31 |
 | Verify | 2026-12-12. Gate green but `audit` (red on main); the live suite run once: 37 passed, 19 `mismatch`, each a task not deployed | `## Verify` |
 | Build | 2026-12-12. Five lanes, five commits (`bb495d0`, `8d9f68c`, `edcdf6a`, `8969429`, `87da0e8`); unit 369 to 446 tests | `## As built`, Studio `impl` seq 23 and 24 |
@@ -298,3 +300,30 @@ table, which `test/live-suite.test.ts` refuses. Nothing changed after the review
 | Design, the reading | 2026-12-12. sage read v3: six points, five taken and one in part, two proposals refused (a well-known address per service, a keep-alive commit); TARGET now v5 | Studio `design` thread, seq 11 and 19 |
 | Design | 2026-12-11. Diagram #111: v1 CURRENT, v3 TARGET; posted in `design` with five choices; sage summoned on role-design | Studio `design` thread, seq 10 |
 | Define | 2026-12-11. Grounded on origin/main b313509; the next free number after a fetch (two files share 019, 020 is the highest) | this file |
+
+## Retro
+
+Eight points went to the voice (the `retro` thread has them with their cost; sage answered).
+What is kept:
+
+Lessons noted in Sippa, pending a person:
+
+- A lane's brief names the cheap checks to run on its own files before the gate (format,
+  lint, types): each of four lanes lost a run to one of them.
+- A mutation asked of a lane touches a file the lane owns: two could not fail as written.
+- Studio returns the earlier message for a reused draft id and discards the new body.
+
+To tell the user before a push: the Monday run is red until search 039, learn 088, the map
+028 and audio 008 are in production (19 of 56 checks, each a `mismatch`).
+
+Proposed, none done; each is the user's to take or refuse:
+
+- One script for the cheap checks (`format`, `lint`, `astro check`) named in every brief.
+- A row in the live table for the map's link to audio (`/dn7` to `/s/dn7`), once the map's
+  task 029 is merged.
+- A lockfile task for `npm audit` (14 advisories, one critical), and Node 24 locally as CI pins.
+
+Refused from the answer: a `deployed-tags.json` read by the suite (the suite reads what is
+live and has no skip, by design); two voices required before any merge (one voice plus the
+orchestrator's read is the fallback when a voice is busy, written in `## Review`).
+
