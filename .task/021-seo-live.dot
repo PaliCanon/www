@@ -1,0 +1,48 @@
+digraph G {
+  rankdir=LR;
+  subgraph cluster_c1 {
+    label="www: what reads the commit";
+    robots_rule [label="src/lib/seo/robots.ts: ALLOWED_BOTS (10), DISALLOWED_BOTS (11), robotsTxt. The rule the four services copy"];
+    seo_yml [label=".github/workflows/seo.yml, on push and pull request: test/dist/seo.test.ts, Lighthouse CI, axe, all on the built dist"];
+    ci_yml [label=".github/workflows/ci.yml: prettier, eslint, astro check, build, the unit and dist suites, npm audit"];
+    readers [label="src/lib/seo/live/read.ts (new, pure): title, canonical, metas, the h1s, robots groups, sitemap addresses. Unit tests on fixtures, in the unit suite", code="The live suite cannot be shown red on demand; its readers can. Each reader's test has a fixture that makes it fail (two titles, a canonical on another host, a bot in the wrong group, an address twice)."];
+    answer_kind [label="src/lib/seo/live/answer.ts (new, pure): the kind of an answer from its status, headers and body: a page, unreachable (429 or 5xx after the retries), challenged by the proxy. Unit tests on fixtures", code="A challenge or an unreachable host is still a red run, never a silent skip, but its message says the check could not read the site: not a regression of the site. A site's own 404 or noindex is a page, read by the rows."];
+  }
+  subgraph cluster_c2 {
+    label="www: what reads the live site";
+    deploy_check [label="scripts/deploy-check.sh, run by deploy.yml on this host only: the homes, the sitemap, a 404, an asset, the headers, the old pages"];
+    live_suite [label="test/live/seo.test.ts (new), npm run test:live. Named checks per host: robots rule, sitemap is XML, sitemap addresses, home head, share image answers. Then the pass's rows and the links between sites", code="States the target: what each site answers once the pass is deployed. A row fails until its service's tag is deployed; no skip flag. One request at a time per host, a named user agent, a time limit, two retries with a growing wait on 429 and 5xx (Retry-After honoured), a few dozen requests per run. No secret, no write. Every failure message starts with its kind and names the host, the address, what was expected and what was read."];
+    sites_table [label="test/live/sites.ts (new): only what cannot be read from the live sites: each sitemap's band, the sample addresses, the texts the map lacks. Each row names the repository and the task that owns it", code="audio: /s/dn7 (one h1, title starts DN 7, own canonical, AudioObject, a link to the map: task 008), /search?q= noindex. search: /?q= noindex and no canonical, sitemap of one. learn: About in the first HTML, sitemap of one. map: /mn10 (one h1 naming MN 10, own canonical, a description that is not the home's, a neighbour link), /an1.17 served and absent from the sitemap, /zz999 a 404 with noindex. The map's address for a text audio links to is NOT in the table: it is read from audio's page. Bands are wide: a floor that catches an emptied sitemap, and for the map a ceiling that catches the unlisted texts coming back. Refused: each service publishing its own facts at a well-known address (four services changed for one check)."];
+    seo_live_yml [label=".github/workflows/seo-live.yml (new): weekly and on demand only, never on push or pull request. contents: read, npm ci, npm run test:live. A failed run is GitHub's own notification", code="It reads production, not the commit: a push of www must not turn red because another site is behind."];
+    readme [label="README.md (changed): what the suite is, when it runs, how to run it by hand, how to read each kind of failure, and GitHub's rule that a schedule stops after 60 days without activity in the repository", code="No keep-alive commit: it would need a write permission the workflow does not have (contents: read). GitHub writes to the workflow's last editor before it disables a schedule."];
+  }
+  subgraph cluster_c3 {
+    label="the live hosts";
+    host_www [label="palicanon.app"];
+    host_audio [label="audio.palicanon.app: 4,168 sutta pages"];
+    host_search [label="search.palicanon.app"];
+    host_learn [label="learn.palicanon.app"];
+    host_map [label="map.palicanon.app: 8,268 text pages"];
+  }
+  subgraph cluster_c4 {
+    label="the services' repositories (not changed here)";
+    service_tests [label="each service's own tests of its head, robots.txt and sitemap, on the commit, in its CI. Their deployed-site scripts read the title and the release metas only"];
+  }
+  ci_yml -> answer_kind [label="the unit suite runs its tests"];
+  ci_yml -> readers [label="the unit suite runs the readers' tests"];
+  deploy_check -> host_www [label="at a deploy"];
+  live_suite -> answer_kind [label="names the kind of every answer with"];
+  live_suite -> host_audio [label="reads /s/dn7 and takes its link to the map from the page"];
+  live_suite -> host_learn;
+  live_suite -> host_map [label="asks the map for that address: 200; for each text the map lacks: 404"];
+  live_suite -> host_search;
+  live_suite -> host_www;
+  live_suite -> readers [label="reads each answer with"];
+  live_suite -> robots_rule [label="imports the two lists"];
+  live_suite -> sites_table [label="the rows per site"];
+  readme -> live_suite [label="how to run it and read a failure"];
+  readme -> seo_live_yml [label="when it runs, and the 60-day rule"];
+  seo_live_yml -> live_suite [label="weekly, and on demand"];
+  seo_yml -> robots_rule [label="tests the rule on dist"];
+  service_tests -> robots_rule [label="each holds a copy"];
+}

@@ -128,6 +128,46 @@ Lighthouse audits a copy of `dist/` without the CSP meta, because the CSP
 (`connect-src 'none'`) blocks the robots.txt fetch Lighthouse makes from the
 page; the shipped CSP is tested by `test/dist/head.test.ts`.
 
+## The live SEO check
+
+`npm run test:live` (`vitest.live.config.ts`, `test/live/`) reads the five
+hosts (`palicanon.app`, `audio.`, `search.`, `learn.`, `map.palicanon.app`) as
+a crawler does: robots.txt against `ALLOWED_BOTS` and `DISALLOWED_BOTS` of
+`src/lib/seo/robots.ts`, the sitemap, the home's head and share image, the
+pass's rows per site, and the links between audio and the map. It reads what
+is deployed; `test/dist/seo.test.ts` reads the commit.
+
+It states what each site answers once its SEO pass is deployed. Until a
+service's tag is deployed its rows fail, and the failures are the list of what
+production lacks. No row is skipped.
+
+It runs from `.github/workflows/seo-live.yml`, Mondays at 06:17 UTC and on
+demand (Actions, "SEO live", Run workflow). Never on a push or a pull request,
+and not in `npm test`, `test:dist` or CI. By hand: `npm run test:live` (it
+needs the network; about thirty requests, one at a time per host, a named user
+agent, a 20 s limit, two retries).
+
+What the rows hold that no page says lives in `test/live/sites.ts`: each
+sitemap's band, the sample addresses, the texts the map lacks. Each row names
+its repository and task. Change it when a service's data changes.
+
+Every failure message starts with its kind, then host, address, expected and
+read:
+
+- `mismatch:` the site answered and differs. It is a regression, or a service
+  not deployed yet: check the row's repository and task.
+- `unreachable:` a 429, a 5xx or no answer after two retries. The check could
+  not read the site: rerun later.
+- `challenged:` the proxy answered with a challenge. The check could not read
+  the site: a person looks.
+
+A failed scheduled run is GitHub's notification to the person who last edited
+the workflow.
+
+GitHub disables a schedule after 60 days without activity in the repository; a
+disabled workflow is re-enabled by hand in the Actions tab. There is no
+keep-alive commit: it would need a write permission.
+
 ## The content rules
 
 Checked before any page is generated (`src/lib/content-check.ts`); a broken

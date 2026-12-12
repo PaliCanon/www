@@ -1,0 +1,28 @@
+# The live SEO check (task 021): the five production hosts read as a crawler does
+# (test/live/seo.test.ts). Weekly and by hand only, never on a push or a pull request:
+# it reads production, so a commit must not turn red because another site is behind.
+# A failed run is GitHub's own notification. Read-only: no secret, no write.
+name: SEO live
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:live
