@@ -1,6 +1,6 @@
 # 022 Canon pāli in French, the French share image, five nikāya guides (drafts)
 
-status: ready to merge on 2026-12-12 (the user read the preview and said "merge et go"; main merged into the branch, checks green on the merged tree), rank: 2, difficulty 1 (14 phrases changed word for word, one image regenerated, ten new posts), impact 2 (the French pages name the Canon as French readers search it; the guides give the site pages on each nikāya, which it had none of)
+status: merged on main, 2026-12-12 (one squash, b32988a); pushed, in prod since v0.2.9 (2026-12-12), rank: 2, difficulty 1 (14 phrases changed word for word, one image regenerated, ten new posts), impact 2 (the French pages name the Canon as French readers search it; the guides give the site pages on each nikāya, which it had none of)
 level: light
 request: the user, 2026-12-11, an SEO pass on the PaliCanon sites, its step 7 being www and its authority. On 2026-12-12 the user took this option, in their words as put to them: «replace "le Pali Canon" by "Canon pāli" on a branch, regenerate the French share image, and draft five nikāya guides; nothing is merged before their read».
 repository: www
@@ -100,6 +100,26 @@ Checks (Node 26.8.1): prettier exit 0; eslint exit 0; astro check exit 0 (0 erro
 
 Open for the user: reading the nine articles on the preview; the Vietnamese and French copy is the app's own; the Dhammapada quotes carry no link; the descriptions are only the first one to three sentences.
 
+## Retro
+
+By the orchestrator alone (a light task; no voice asked, on the user's wish to finish fast).
+
+- The pre-merge hook (`docs/tools/task-check`) wants the rank on the status line
+  (`status: …, rank: N`): this file had it on its own line and the squash was refused once.
+- A count typed in a brief is a count to compute: the articles' brief gave 14, 16 and 19
+  headings as `h2`; they are `h2` and `h3` together. The lead followed the source and said so.
+- The sitemap's `lastmod` comes from git history: the built-site tests are run after the content
+  is committed, not before (nine false failures on the lead's first run).
+- What worked: the user's own articles converted by a script with a word-for-word check
+  (`verbatim: 9 of 9`), so nothing of their copy had to be reread for typos; the preview on a
+  local address before any merge; `main` merged into the branch and the checks run on that
+  tree before the squash.
+
+Open for the user: the articles' quotes name the sutta, not the translator; the Dhammapada
+quotes and AN 2.9, AN 2.18 have no link (no id in the app, or no recording); the copy
+questions listed above (Saṁyutta or Saṃyutta, "SNP 1.8" or "Snp 1.8", Vietnamese guides);
+the header's mobile menu overflows at 390 px (older than this task).
+
 ## Log
 
 | Step | Result | Output |
@@ -113,3 +133,4 @@ Open for the user: reading the nine articles on the preview; the Vietnamese and 
 | Blog grid | done | the guides as a grid on the blog page, at the user's request (2026-12-12): see the section above; checks green |
 | App articles | done | the nine articles of the Tipiṭaka app on the blog, at the user's request (2026-12-12): see the section above; checks green |
 | Verify, before the merge | done | 2026-12-12: the user read the preview (the grid, the guides, the three articles) and said "merge et go". `main` (the live SEO check, 021) merged into the branch (`7293c08`); on that tree prettier, eslint, astro check, build `exit 0`, unit 461 tests in 39 files, dist 2004 in 20; the built sitemap lists 61 addresses (the live suite's band for www is 30 to 80). No voice review: a light task, merged on the user's word after their read |
+| Merge, delivery | done | 2026-12-12: squash `b32988a` on `main`, pushed; tag `v0.2.9` (image `h-b9ca1e407b38ceee`); in prod by lsh-tech `a9eb6bd` (plan: www's image and container only). After the apply: the blog pages answer 200, the sitemap lists 61 addresses, the live SEO suite passes 56 of 56. CI on main is red on `npm audit` only, as before |
