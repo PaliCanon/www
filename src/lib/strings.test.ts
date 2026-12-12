@@ -23,6 +23,34 @@ describe('the chrome strings', () => {
     }
   });
 
+  // The 404 reads like search's (search-front's notfound_* catalogue): the same
+  // words on every site, in each language.
+  it('hold the 404 words of search, in each language', () => {
+    const want = {
+      en: {
+        notFoundText:
+          'You looked for a page here and found no self in it. Like every conditioned thing, this address arose, and has already passed.',
+        notFoundHome: 'Return to the home page',
+      },
+      fr: {
+        notFoundText:
+          'Vous cherchiez une page ici et n’y avez trouvé aucun soi. Comme toute chose conditionnée, cette adresse est apparue, et a déjà disparu.',
+        notFoundHome: 'Revenir à l’accueil',
+      },
+      vi: {
+        notFoundText:
+          'Bạn tìm một trang ở đây và không thấy có tự ngã nào trong đó. Như mọi pháp hữu vi, địa chỉ này đã sinh khởi, và đã diệt đi rồi.',
+        notFoundHome: 'Trở về trang chủ',
+      },
+    } as const;
+    for (const lang of LANGS) {
+      expect(STRINGS[lang].notFoundEyebrow).toBe('404');
+      expect(STRINGS[lang].notFoundTitle).toBe('Anattā');
+      expect(STRINGS[lang].notFoundText).toBe(want[lang].notFoundText);
+      expect(STRINGS[lang].notFoundHome).toBe(want[lang].notFoundHome);
+    }
+  });
+
   it('name each language in itself', () => {
     expect(Object.keys(LANGUAGE_NAMES)).toEqual([...LANGS]);
     expect(LANGUAGE_NAMES.vi).toBe('Tiếng Việt');

@@ -33,8 +33,10 @@ export interface Strings {
   articlesTitle: string;
   /** A guide tile's count line; `{count}` is the number of texts. */
   guideCount: string;
+  notFoundEyebrow: string;
   notFoundTitle: string;
   notFoundText: string;
+  notFoundHome: string;
 }
 
 /** The language switcher shows each language under its own name. */
@@ -82,8 +84,11 @@ export const STRINGS: Record<Lang, Strings> = {
     guidesTitle: 'Guides to the nikāyas',
     articlesTitle: 'Posts',
     guideCount: '{count} texts',
-    notFoundTitle: 'Page not found',
-    notFoundText: 'This page does not exist. Go back to the home page.',
+    notFoundEyebrow: '404',
+    notFoundTitle: 'Anattā',
+    notFoundText:
+      'You looked for a page here and found no self in it. Like every conditioned thing, this address arose, and has already passed.',
+    notFoundHome: 'Return to the home page',
   },
   fr: {
     language: 'Langue',
@@ -122,8 +127,11 @@ export const STRINGS: Record<Lang, Strings> = {
     guidesTitle: 'Guides des nikāyas',
     articlesTitle: 'Articles',
     guideCount: '{count} textes',
-    notFoundTitle: 'Page introuvable',
-    notFoundText: "Cette page n'existe pas. Retournez à l'accueil.",
+    notFoundEyebrow: '404',
+    notFoundTitle: 'Anattā',
+    notFoundText:
+      'Vous cherchiez une page ici et n’y avez trouvé aucun soi. Comme toute chose conditionnée, cette adresse est apparue, et a déjà disparu.',
+    notFoundHome: 'Revenir à l’accueil',
   },
   vi: {
     language: 'Ngôn ngữ',
@@ -162,8 +170,11 @@ export const STRINGS: Record<Lang, Strings> = {
     guidesTitle: 'Hướng dẫn về các nikāya',
     articlesTitle: 'Bài viết',
     guideCount: '{count} bài kinh',
-    notFoundTitle: 'Không tìm thấy trang',
-    notFoundText: 'Trang này không tồn tại. Hãy quay về trang chủ.',
+    notFoundEyebrow: '404',
+    notFoundTitle: 'Anattā',
+    notFoundText:
+      'Bạn tìm một trang ở đây và không thấy có tự ngã nào trong đó. Như mọi pháp hữu vi, địa chỉ này đã sinh khởi, và đã diệt đi rồi.',
+    notFoundHome: 'Trở về trang chủ',
   },
 };
 

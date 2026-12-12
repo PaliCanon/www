@@ -36,16 +36,19 @@ interface Props {
   pageKey: string;
   /** The languages the page exists in. */
   available: Lang[];
+  /** The page lays out its own column (the 404): no masthead card, no dressed title. */
+  plain?: boolean;
 }
 
-const { lang, title, description, pageKey, available } = Astro.props;
+const { lang, title, description, pageKey, available, plain = false } = Astro.props;
 // A main page's eyebrow and highlight dress its h1 (not the 404, which
 // borrows the home's key: its title tells it apart).
 const entry = await getEntry('pages', `${lang}/${pageKey}`);
 const own = entry && entry.data.title === title ? entry.data : undefined;
-const html = dressTitle(await Astro.slots.render('default'), own?.eyebrow, own?.highlight);
-const home = splitHome(html);
-const page = home ? undefined : splitMasthead(html);
+const slot = await Astro.slots.render('default');
+const html = plain ? slot : dressTitle(slot, own?.eyebrow, own?.highlight);
+const home = plain ? undefined : splitHome(html);
+const page = home || plain ? undefined : splitMasthead(html);
 /** The drawing beside a page's masthead, by the page's key (blog posts take the blog's). */
 const PAGE_DRAWINGS: Record<string, DrawingName> = {
   search: 'glass',
@@ -97,6 +100,10 @@ const body = projectPage ? splitClosingLink(page?.body ?? '') : { text: page?.bo
         </div>
         <ExploreNav lang={lang} />
         <Fragment set:html={home.sections} />
+      </main>
+    ) : plain ? (
+      <main id="main" class="page page--plain">
+        <Fragment set:html={html} />
       </main>
     ) : (
       <main id="main" class="page">
