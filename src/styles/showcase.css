@@ -57,7 +57,7 @@ body.showcase {
   width: 100%;
   max-width: var(--showcase-width);
   height: 5.25rem;
-  gap: 1.5rem;
+  gap: var(--bar-gap, 1.5rem);
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -787,7 +787,7 @@ body.showcase {
   }
   .showcase .site-header .bar {
     height: 4.5rem;
-    gap: 0.5rem;
+    --bar-gap: 0.5rem;
   }
   .showcase .brand__name {
     font-size: 1.5rem;
@@ -915,7 +915,7 @@ body.showcase {
     display: none;
   }
   .showcase .site-header .bar {
-    gap: 0.25rem;
+    --bar-gap: 0.25rem;
   }
   .showcase .brand__name {
     font-size: 1.2rem;

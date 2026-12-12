@@ -129,3 +129,30 @@ describe('a drawing scene on a phone (P3)', () => {
     expect(wide.filter(Boolean)).toEqual(['none']);
   });
 });
+
+// 023: the bar was wider than a 320 to 390 px screen on every page but the
+// home (measured in Chrome on the preview, in Vietnamese: 41 px over at 320,
+// 17 at 390), so the page scrolled sideways. Cause: the built CSS turns the
+// bar's two selectors into one `:is(...)` that weighs an id (#langs), so
+// the `gap` the phone queries set on `.bar` never won against its 1.5rem.
+// The gap is a custom property now (set by the queries, which nothing
+// outranks). This guards that; the overflow itself is measured in a browser.
+describe('the bar fits a phone (023)', () => {
+  const bar = (r: (typeof rules)[number]) => /\.site-header[^,]*\.bar/.test(r.selector);
+  const phone = (q: RegExp) => rules.filter(inMedia(q)).filter(bar).map((r) => value(r.body, '--bar-gap'));
+
+  it("the bar's gap is read from --bar-gap, 1.5rem without it", () => {
+    const base = rules.filter(plain).filter(bar).map((r) => value(r.body, 'gap'));
+    expect(base).toContain('var(--bar-gap,1.5rem)');
+  });
+
+  it('below 48rem the gap is half a rem, below 23rem a quarter', () => {
+    expect(phone(/width<=47\.99rem/)).toContain('.5rem');
+    expect(phone(/width<=23rem/)).toContain('.25rem');
+  });
+
+  it('no media query sets a plain `gap` on the bar again: it would lose to the base rule', () => {
+    const plainGap = rules.filter(inMedia(/width/)).filter(bar).filter((r) => value(r.body, 'gap') !== undefined);
+    expect(plainGap.map((r) => r.at.join(' '))).toEqual([expect.stringMatching(/width<=70rem/)]);
+  });
+});
