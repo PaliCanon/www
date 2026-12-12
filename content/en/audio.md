@@ -19,4 +19,14 @@ Every sutta of the collection is narrated in English: 4,168 suttas, from the Dī
 
 The translation comes from SuttaCentral, which publishes it under the Creative Commons CC0 dedication. The voice is made with Chatterbox, by Resemble AI, under the MIT licence.
 
+## Podcasts
+
+Each nikāya is also a podcast in English, one episode per sutta, in the order of the canon. Follow it in your podcast app:
+
+- Dīgha Nikāya: [Spotify](https://open.spotify.com/show/4xWYNTAMP7kghl5OupkZrI) · [RSS](https://audio.palicanon.app/podcast/en/dn.xml)
+- Majjhima Nikāya: [Spotify](https://open.spotify.com/show/4S3SOTmG6gLiA2gO2XBN7I) · [RSS](https://audio.palicanon.app/podcast/en/mn.xml)
+- Saṁyutta Nikāya: [Spotify](https://open.spotify.com/show/6YGW3VBJzRmld84q1Lbs7V) · [RSS](https://audio.palicanon.app/podcast/en/sn.xml)
+- Aṅguttara Nikāya: [Spotify](https://open.spotify.com/show/7nbuKE11SIaORPsfxNkpft) · [RSS](https://audio.palicanon.app/podcast/en/an.xml)
+- Khuddaka Nikāya: [Spotify](https://open.spotify.com/show/4mQrZ8DLYjUIDGQ9QvdTf4) · [RSS](https://audio.palicanon.app/podcast/en/kn.xml)
+
 [Open the audio](https://audio.palicanon.app)

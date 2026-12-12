@@ -19,4 +19,14 @@ Tous les suttas de la collection sont lus en anglais : 4 168 suttas, du Dīgha N
 
 La traduction vient de SuttaCentral, qui la publie sous la dédicace Creative Commons CC0. La voix est produite avec Chatterbox, de Resemble AI, sous licence MIT.
 
+## Podcasts
+
+Chaque nikāya est aussi un podcast en anglais, un épisode par sutta, dans l'ordre du canon. Abonnez-vous dans votre application de podcasts :
+
+- Dīgha Nikāya : [Spotify](https://open.spotify.com/show/4xWYNTAMP7kghl5OupkZrI) · [RSS](https://audio.palicanon.app/podcast/en/dn.xml)
+- Majjhima Nikāya : [Spotify](https://open.spotify.com/show/4S3SOTmG6gLiA2gO2XBN7I) · [RSS](https://audio.palicanon.app/podcast/en/mn.xml)
+- Saṁyutta Nikāya : [Spotify](https://open.spotify.com/show/6YGW3VBJzRmld84q1Lbs7V) · [RSS](https://audio.palicanon.app/podcast/en/sn.xml)
+- Aṅguttara Nikāya : [Spotify](https://open.spotify.com/show/7nbuKE11SIaORPsfxNkpft) · [RSS](https://audio.palicanon.app/podcast/en/an.xml)
+- Khuddaka Nikāya : [Spotify](https://open.spotify.com/show/4mQrZ8DLYjUIDGQ9QvdTf4) · [RSS](https://audio.palicanon.app/podcast/en/kn.xml)
+
 [Ouvrir l'audio](https://audio.palicanon.app)
