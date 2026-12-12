@@ -58,7 +58,7 @@ jobs:
         id: vars
         run: |
           set -euo pipefail
-          HASH=$(git ls-files -s -- . ':(exclude).github' ':(exclude).task' ':(exclude)infra' ':(exclude)*.md' | sha256sum | cut -c1-16)
+          HASH=$(git ls-files -s -- . ':(exclude).github' ':(exclude).task' ':(exclude)infra' ':(exclude,glob)*.md' | sha256sum | cut -c1-16)
           IMAGE="ghcr.io/palicanon/www"
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
           echo "image_hash=$IMAGE:h-$HASH" >> "$GITHUB_OUTPUT"
