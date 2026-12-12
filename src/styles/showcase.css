@@ -572,12 +572,44 @@ body.showcase {
 .showcase .prose a {
   color: var(--showcase-gold);
 }
-.showcase .prose ul.not-prose > li {
+/* The blog page takes the masthead's width: the guides' tiles and the articles. */
+.showcase .prose:has(> .blog-index) {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: var(--showcase-width);
+  padding-inline: 0;
+}
+.showcase .prose .guide-tile {
   background: var(--showcase-tint);
   border-color: var(--showcase-line);
+  color: var(--showcase-text);
 }
-.showcase .prose ul.not-prose > li > a {
+.showcase .prose .guide-tile:hover,
+.showcase .prose .guide-tile:focus-visible {
+  border-color: var(--showcase-gold);
+}
+.showcase .guide-tile__abbr {
+  font-family: var(--showcase-serif);
+  font-weight: 400;
+  letter-spacing: -0.045em;
   color: var(--showcase-ink);
+}
+.showcase .guide-tile__name {
+  color: var(--showcase-ink);
+}
+.showcase .guide-tile__count {
+  color: var(--showcase-gold);
+}
+.showcase .prose .post-list > li {
+  border-color: var(--showcase-line);
+}
+.showcase .prose .post-list > li > a {
+  color: var(--showcase-ink);
+}
+.showcase .prose .post-list > li > a:hover {
+  color: var(--showcase-gold);
+}
+.showcase .prose .post-list > li > time {
+  color: var(--showcase-muted);
 }
 .showcase .site-footer {
   border-color: #ffffff1a;

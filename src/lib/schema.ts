@@ -27,10 +27,29 @@ export const pageSchema = z.strictObject({
   highlight: z.string().min(1, 'must not be empty').optional(),
 });
 
+const text = z.string().min(1, 'must not be empty');
+
 /**
- * Front matter of a blog post: a page's, plus its date and an optional
+ * The tile of a nikāya guide on the blog page: its place in the canon
+ * (`order`, 1 to 5), the abbreviation, the name and the label shown on the
+ * tile, and the number of texts of the collection.
+ */
+export const guideSchema = z.strictObject({
+  order: z.number().int().min(1).max(5),
+  abbr: text,
+  name: text,
+  label: text,
+  count: z.number().int().positive(),
+});
+
+/** A guide's tile data, as written in the front matter. */
+export type Guide = z.infer<typeof guideSchema>;
+
+/**
+ * Front matter of a blog post: a page's, plus its date, an optional
  * image for link previews: `images/<file name>`, a file of the flat
- * `content/images/` (no sub-folder).
+ * `content/images/` (no sub-folder), and an optional `guide`: the post is
+ * then a nikāya guide, shown as a tile on the blog page.
  */
 export const blogSchema = z.strictObject({
   ...base,
@@ -42,6 +61,7 @@ export const blogSchema = z.strictObject({
       params: { rule: 'frontmatter-image-not-in-images' },
     })
     .optional(),
+  guide: guideSchema.optional(),
 });
 
 /**
@@ -84,17 +104,22 @@ export function frontmatterIssues(kind: FrontmatterKind, data: unknown): Frontma
   if (result.success) return [];
   return result.error.issues.flatMap((issue) => {
     if (issue.code === 'unrecognized_keys') {
+      const inside = issue.path.join('.');
       return issue.keys.map((key) => ({
-        key,
-        message: `unknown key "${key}" (allowed: ${allowedKeys(kind)})`,
+        key: inside ? issue.path[0].toString() : key,
+        message: inside
+          ? `unknown key "${inside}.${key}" (allowed: ${GUIDE_KEYS})`
+          : `unknown key "${key}" (allowed: ${allowedKeys(kind)})`,
       }));
     }
     const key = typeof issue.path[0] === 'string' ? issue.path[0] : undefined;
     if (issue.code === 'custom') return [{ key, message: issue.message, rule: customRule(issue) }];
-    const subject = key ? `"${key}" ` : 'front matter ';
+    // The line of a key is a top-level one; the message names the whole path (`guide.abbr`).
+    const name = issue.path.join('.');
+    const subject = name ? `"${name}" ` : 'front matter ';
     const message =
-      key && issue.code === 'invalid_type' && issue.input === undefined
-        ? `"${key}" is missing`
+      name && issue.code === 'invalid_type' && issue.input === undefined
+        ? `"${name}" is missing`
         : `${subject}${issue.message}`;
     return [{ key, message }];
   });
@@ -102,9 +127,11 @@ export function frontmatterIssues(kind: FrontmatterKind, data: unknown): Frontma
 
 const SCHEMAS = { page: pageSchema, blog: blogSchema, section: sectionSchema };
 
+const GUIDE_KEYS = 'order, abbr, name, label, count';
+
 const ALLOWED_KEYS = {
   page: 'title, description, eyebrow, highlight',
-  blog: 'title, description, date, image',
+  blog: 'title, description, date, image, guide',
   section: 'eyebrow, title, highlight',
 };
 

@@ -74,6 +74,62 @@ describe('page front matter', () => {
   });
 });
 
+const guide = { order: 1, abbr: 'DN', name: 'Dīgha Nikāya', label: 'Long discourses', count: 34 };
+
+describe('blog guide front matter', () => {
+  const issues = (g: unknown) => frontmatterIssues('blog', { ...post, guide: g });
+
+  it('accepts a guide, and a post with none', () => {
+    expect(issues(guide)).toEqual([]);
+    expect(frontmatterIssues('blog', post)).toEqual([]);
+  });
+
+  it('refuses a guide missing a field, naming it', () => {
+    for (const field of ['order', 'abbr', 'name', 'label', 'count']) {
+      const rest = Object.fromEntries(Object.entries(guide).filter(([name]) => name !== field));
+      expect(
+        issues(rest).map((i) => [i.key, i.message]),
+        field,
+      ).toEqual([['guide', `"guide.${field}" is missing`]]);
+    }
+  });
+
+  it('refuses an order that is not a whole number from 1 to 5', () => {
+    for (const order of [0, 6, 1.5, -1, '1', null]) {
+      expect(keys('blog', { ...post, guide: { ...guide, order } }), String(order)).toEqual([
+        'guide',
+      ]);
+    }
+  });
+
+  it('refuses a count that is not a positive whole number', () => {
+    for (const count of [0, -3, 1.5, '34', null]) {
+      expect(keys('blog', { ...post, guide: { ...guide, count } }), String(count)).toEqual([
+        'guide',
+      ]);
+    }
+  });
+
+  it('refuses an empty abbr, name or label', () => {
+    for (const field of ['abbr', 'name', 'label']) {
+      expect(issues({ ...guide, [field]: '' }).map((i) => i.message)).toEqual([
+        `"guide.${field}" must not be empty`,
+      ]);
+    }
+  });
+
+  it('refuses an unknown key of the guide, and a guide that is not a mapping', () => {
+    expect(issues({ ...guide, colour: 'red' }).map((i) => [i.key, i.message])).toEqual([
+      ['guide', 'unknown key "guide.colour" (allowed: order, abbr, name, label, count)'],
+    ]);
+    expect(issues('DN').length).toBeGreaterThan(0);
+  });
+
+  it('refuses a guide on a page: only a blog post has one', () => {
+    expect(keys('page', { ...page, guide })).toEqual(['guide']);
+  });
+});
+
 describe('blog front matter', () => {
   it('accepts a date as text', () => {
     expect(frontmatterIssues('blog', post)).toEqual([]);

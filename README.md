@@ -174,7 +174,10 @@ Checked before any page is generated (`src/lib/content-check.ts`); a broken
 one fails the build with `file:line [rule] message`:
 
 - front matter: `title`, `description` (at most 160 characters), blog
-  `date` (`YYYY-MM-DD`), optional blog `image: images/<file>`; nothing else;
+  `date` (`YYYY-MM-DD`), optional blog `image: images/<file>`, optional blog
+  `guide` (`order` 1 to 5, `abbr`, `name`, `label`, `count`: a positive whole
+  number; every field required): the post is then a nikāya guide, shown as a
+  tile on the blog page, in `order`, above the other posts; nothing else;
 - exactly one `#` heading, which is the page's h1 (a home section has none:
   its title is its h2, and any `#` in its text is an error);
 - every image has a description (`![description](images/file.jpg)`) and exists

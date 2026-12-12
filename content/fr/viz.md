@@ -1,9 +1,9 @@
 ---
-title: "Une carte du Pali Canon"
-description: "Explorez le Pali Canon comme une carte en 3D : les suttas reliés par leurs parallèles et par ce qu'ils disent."
+title: "Une carte du Canon pāli"
+description: "Explorez le Canon pāli comme une carte en 3D : les suttas reliés par leurs parallèles et par ce qu'ils disent."
 ---
 
-# Une carte du Pali Canon
+# Une carte du Canon pāli
 
 Visualisez les relations entre les suttas comme une carte en trois dimensions. Chaque texte est un point ; plus deux points sont proches, plus les textes le sont. Faites tourner la carte, zoomez, ouvrez un sutta et lisez-le dans la recherche.
 

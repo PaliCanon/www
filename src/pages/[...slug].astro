@@ -4,6 +4,7 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import HomeSections from '../components/HomeSections.astro';
 import Base from '../layouts/Base.astro';
+import { guideCount, splitPosts } from '../lib/blog';
 import { requireEntry } from '../lib/entries';
 import { buildRoutes, type Route } from '../lib/routes';
 import { STRINGS } from '../lib/strings';
@@ -29,14 +30,17 @@ const entry =
     : requireEntry(await getEntry(route.kind === 'post' ? 'blog' : 'pages', entryId), entryId);
 const rendered = entry ? await render(entry) : undefined;
 
-const posts =
+const { guides, articles } =
   route.kind === 'blog-index'
-    ? (
+    ? splitPosts(
         await Promise.all(
           route.posts.map(async (id) => requireEntry(await getEntry('blog', id), id)),
-        )
-      ).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-    : [];
+        ),
+      )
+    : { guides: [], articles: [] };
+// The articles are a section of their own (under a heading) only beside the guides.
+const Articles = guides.length > 0 ? 'section' : 'div';
+const postHref = (id: string) => pagePath(route.lang, id.split('/').slice(1).join('/'));
 const dateFormat = new Intl.DateTimeFormat(route.lang, { dateStyle: 'long', timeZone: 'UTC' });
 ---
 
@@ -50,25 +54,50 @@ const dateFormat = new Intl.DateTimeFormat(route.lang, { dateStyle: 'long', time
   {route.kind === 'blog-index' ? (
     <>
       <h1>{t.blogTitle}</h1>
-      {posts.length === 0 ? (
+      {guides.length + articles.length === 0 ? (
         <p>{t.blogEmpty}</p>
       ) : (
-        <ul class="not-prose mt-6 space-y-6">
-          {posts.map((post) => (
-            <li>
-              <a href={pagePath(route.lang, post.id.split('/').slice(1).join('/'))}>
-                {post.data.title}
-              </a>
-              <time
-                datetime={post.data.date.toISOString().slice(0, 10)}
-                class="block text-sm text-subtle"
-              >
-                {dateFormat.format(post.data.date)}
-              </time>
-              <p class="mt-1">{post.data.description}</p>
-            </li>
-          ))}
-        </ul>
+        <div class="blog-index">
+          {guides.length > 0 && (
+            <section class="blog-section" aria-labelledby="blog-guides">
+              <h2 id="blog-guides">{t.guidesTitle}</h2>
+              <ul class="guide-grid">
+                {guides.map(({ id, data }) => (
+                  <li>
+                    <a class="guide-tile" href={postHref(id)}>
+                      <span class="guide-tile__abbr">{data.guide?.abbr}</span>
+                      <span class="guide-tile__name">{data.guide?.name}</span>
+                      <span class="guide-tile__label">{data.guide?.label}</span>
+                      <span class="guide-tile__count">
+                        {guideCount(route.lang, t.guideCount, data.guide?.count ?? 0)}
+                        <span aria-hidden="true">→</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {articles.length > 0 && (
+            <Articles
+              class="blog-section"
+              aria-labelledby={guides.length > 0 ? 'blog-posts' : undefined}
+            >
+              {guides.length > 0 && <h2 id="blog-posts">{t.articlesTitle}</h2>}
+              <ul class="post-list">
+                {articles.map((post) => (
+                  <li>
+                    <a href={postHref(post.id)}>{post.data.title}</a>
+                    <time datetime={post.data.date.toISOString().slice(0, 10)}>
+                      {dateFormat.format(post.data.date)}
+                    </time>
+                    <p>{post.data.description}</p>
+                  </li>
+                ))}
+              </ul>
+            </Articles>
+          )}
+        </div>
       )}
     </>
   ) : (

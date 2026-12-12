@@ -28,6 +28,11 @@ export interface Strings {
   blogTitle: string;
   blogDescription: string;
   blogEmpty: string;
+  /** The blog page's two sections: the nikāya guides (shown only with guides) and the other posts. */
+  guidesTitle: string;
+  articlesTitle: string;
+  /** A guide tile's count line; `{count}` is the number of texts. */
+  guideCount: string;
   notFoundTitle: string;
   notFoundText: string;
 }
@@ -74,6 +79,9 @@ export const STRINGS: Record<Lang, Strings> = {
     blogTitle: 'Blog',
     blogDescription: 'News and guides from PaliCanon.',
     blogEmpty: 'No post yet.',
+    guidesTitle: 'Guides to the nikāyas',
+    articlesTitle: 'Posts',
+    guideCount: '{count} texts',
     notFoundTitle: 'Page not found',
     notFoundText: 'This page does not exist. Go back to the home page.',
   },
@@ -111,6 +119,9 @@ export const STRINGS: Record<Lang, Strings> = {
     blogTitle: 'Blog',
     blogDescription: 'Les nouvelles et les guides de PaliCanon.',
     blogEmpty: 'Aucun article pour le moment.',
+    guidesTitle: 'Guides des nikāyas',
+    articlesTitle: 'Articles',
+    guideCount: '{count} textes',
     notFoundTitle: 'Page introuvable',
     notFoundText: "Cette page n'existe pas. Retournez à l'accueil.",
   },
@@ -148,6 +159,9 @@ export const STRINGS: Record<Lang, Strings> = {
     blogTitle: 'Blog',
     blogDescription: 'Tin tức và hướng dẫn từ PaliCanon.',
     blogEmpty: 'Chưa có bài viết nào.',
+    guidesTitle: 'Hướng dẫn về các nikāya',
+    articlesTitle: 'Bài viết',
+    guideCount: '{count} bài kinh',
     notFoundTitle: 'Không tìm thấy trang',
     notFoundText: 'Trang này không tồn tại. Hãy quay về trang chủ.',
   },

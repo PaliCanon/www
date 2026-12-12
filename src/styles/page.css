@@ -211,35 +211,164 @@
   font-style: italic;
 }
 
+/* A quote's paragraphs sit apart; the last one is its attribution: smaller, muted, upright. */
+.prose blockquote > * + * {
+  margin-top: 0.75rem;
+}
+
+.prose blockquote > p:last-child {
+  font-size: 0.875rem;
+  font-style: normal;
+  color: var(--ps-subtle);
+}
+
 .prose img {
   max-width: 100%;
   height: auto;
   border-radius: 1rem;
 }
 
-/* The blog's list of posts: one card per post. */
-.prose ul.not-prose {
+/* The blog page: the nikāya guides as a grid of tiles (three a row, two on a
+   tablet, one on a phone), then the articles, one row each. The width is the
+   masthead's (showcase.css). */
+.blog-index > * + * {
+  margin-top: 3.5rem;
+}
+
+.prose .blog-section > h2 {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+}
+
+.prose .blog-section > ul {
+  margin-top: 1.5rem;
+}
+
+.prose .blog-section > ul > li {
+  padding: 0;
+}
+
+.prose .blog-section > ul > li::before {
+  content: none;
+}
+
+.prose .guide-grid {
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
-.prose ul.not-prose > li {
+@media (min-width: 40rem) {
+  .prose .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .prose .guide-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.prose .guide-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
   padding: 1.5rem;
   border: 1px solid var(--ps-line);
   border-radius: var(--radius-sheet);
   background: var(--sheet);
+  color: var(--ps-ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    translate 0.2s;
 }
 
-.prose ul.not-prose > li::before {
-  content: none;
+.prose .guide-tile:hover,
+.prose .guide-tile:focus-visible {
+  border-color: var(--ps-gold-text);
+  translate: 0 -2px;
 }
 
-.prose ul.not-prose > li > a {
+.guide-tile__abbr {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--ps-heading);
+}
+
+.guide-tile__name {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ps-heading);
+}
+
+.guide-tile__count {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  font-size: 1rem;
+  color: var(--ps-gold-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose .guide-tile {
+    transition: none;
+  }
+
+  .prose .guide-tile:hover,
+  .prose .guide-tile:focus-visible {
+    translate: none;
+  }
+}
+
+.prose .post-list {
+  gap: 0;
+}
+
+.prose .post-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--ps-line);
+}
+
+.prose .post-list > li:last-child {
+  border-bottom: 1px solid var(--ps-line);
+}
+
+.prose .post-list > li > a {
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--ps-heading);
   text-decoration: none;
 }
 
-.prose ul.not-prose > li > a:hover {
+.prose .post-list > li > a:hover {
   color: var(--ps-gold-text);
+}
+
+.prose .post-list > li > time {
+  font-size: 0.9375rem;
+  color: var(--ps-subtle);
+  white-space: nowrap;
+}
+
+.prose .post-list > li > p {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+@media (max-width: 30rem) {
+  .prose .post-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .prose .post-list > li > time {
+    grid-row: 2;
+  }
 }
