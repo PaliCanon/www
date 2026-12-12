@@ -32,6 +32,21 @@ The home pages measure 0 here, before and after; the brief's figures (17, 7, 1) 
 
 test/dist/phone.test.ts, "the bar fits a phone (023)": 3 tests over the built CSS (the base gap reads `--bar-gap`; the 47.99rem and 23rem queries set it; no query but the 70rem one sets a plain `gap` on the bar). Red before the fix (3 failed on the built CSS), green after. The overflow itself needs a browser: measured with the script above.
 
+## Retro
+
+By the orchestrator alone (a light task, merged on the user's "aller !").
+
+- The bug was not where it looked: the phone queries were right, a merged `:is()` selector
+  carried the weight of `#langs` and beat them. The lead found it by reading the computed
+  value, after a first fix (a new query) that changed nothing. Lesson: when a media query
+  seems ignored, read the computed style and the built CSS before adding rules.
+- The brief's figures (17, 7, 1 px) were the inner pages', measured on the live site earlier;
+  the brief named the home pages. A measured number in a brief names the page it was measured on.
+- Two rules in `showcase.css` are dead for the same reason (`gap: 1rem` at 70rem,
+  `height: 4.5rem` at 48rem); left alone, since reviving them changes tablet and desktop.
+- Not done: the overflow measured in a browser on production (the measure script runs on a
+  local preview only); the served CSS was checked instead.
+
 ## Log
 
 | Step | Result | Output |
